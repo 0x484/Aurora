@@ -62,12 +62,12 @@ public class ItemStore {
     }
 
     private int generateHash(ItemStack item) {
-        if (item.getAmount() == 1) {
-            return item.hashCode();
-        }
-        // Cloning is extremely cheap in 1.21+
         var clonedItem = item.clone();
         clonedItem.setAmount(1);
+        if (clonedItem.getItemMeta() instanceof Damageable d) {
+            d.setDamage(0);
+            clonedItem.setItemMeta(d);
+        }
         return clonedItem.hashCode();
     }
 }
